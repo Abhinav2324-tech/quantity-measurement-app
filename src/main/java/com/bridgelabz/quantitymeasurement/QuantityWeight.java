@@ -15,11 +15,13 @@ public final class QuantityWeight {
 
     public QuantityWeight(double value, WeightUnit unit) {
 
+        // Store the values needed by the quantity weight.
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException(
                     "Weight must be a finite number");
         }
 
+        // Reject the operation when the unit is missing.
         if (unit == null) {
             throw new IllegalArgumentException(
                     "Weight unit cannot be null");
@@ -39,6 +41,7 @@ public final class QuantityWeight {
 
     // Convert to kilograms using precise decimal arithmetic
     private BigDecimal toBaseUnit() {
+        // Normalize this value to the common unit used in comparisons and calculations.
         return BigDecimal.valueOf(value)
                 .multiply(BigDecimal.valueOf(
                         unit.getConversionFactor()));
@@ -62,6 +65,7 @@ public final class QuantityWeight {
     @Override
     public boolean equals(Object obj) {
 
+        // Compare this object with the supplied value using the class's equality rules.
         if (this == obj) {
             return true;
         }
@@ -75,6 +79,7 @@ public final class QuantityWeight {
 
     @Override
     public int hashCode() {
+        // Derive the hash using the fields that represent this value.
         return comparisonKey().hashCode();
     }
 
@@ -83,6 +88,7 @@ public final class QuantityWeight {
      */
     public QuantityWeight convertTo(WeightUnit targetUnit) {
 
+        // Convert through the common unit before expressing the value in the requested unit.
         if (targetUnit == null) {
             throw new IllegalArgumentException(
                     "Target unit cannot be null");
@@ -99,6 +105,7 @@ public final class QuantityWeight {
                         MathContext.DECIMAL128)
                 .doubleValue();
 
+        // Reject non-finite input before applying the calculation.
         if (!Double.isFinite(convertedValue)) {
             throw new IllegalArgumentException(
                     "Converted weight is outside double range");
@@ -121,6 +128,7 @@ public final class QuantityWeight {
             QuantityWeight first,
             QuantityWeight second) {
 
+        // Reject the operation when the first is missing.
         if (first == null) {
             throw new IllegalArgumentException(
                     "First weight cannot be null");
@@ -137,11 +145,13 @@ public final class QuantityWeight {
             QuantityWeight second,
             WeightUnit targetUnit) {
 
+        // Look up the conversion factor used by this operation.
         if (first == null || second == null) {
             throw new IllegalArgumentException(
                     "Both weights are required");
         }
 
+        // Reject the operation when the target unit is missing.
         if (targetUnit == null) {
             throw new IllegalArgumentException(
                     "Target unit cannot be null");
@@ -157,6 +167,7 @@ public final class QuantityWeight {
                         MathContext.DECIMAL128)
                 .doubleValue();
 
+        // Reject non-finite results before returning the value.
         if (!Double.isFinite(result)) {
             throw new IllegalArgumentException(
                     "Weight addition result is outside double range");
@@ -167,6 +178,7 @@ public final class QuantityWeight {
 
     @Override
     public String toString() {
+        // Format the values for display.
         return value + " " + unit;
     }
 }
