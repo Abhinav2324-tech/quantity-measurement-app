@@ -14,6 +14,7 @@ public enum WeightUnit {
     private final double conversionFactor;
 
     WeightUnit(double conversionFactor) {
+        // Store the values needed by the weight unit.
         this.conversionFactor = conversionFactor;
     }
 
@@ -25,6 +26,7 @@ public enum WeightUnit {
      * Converts the given weight to kilograms.
      */
     public double convertToBaseUnit(double value) {
+        // Apply this unit's conversion rule to express the value in the common unit.
         return value * conversionFactor;
     }
 
@@ -32,6 +34,7 @@ public enum WeightUnit {
      * Converts kilograms to the current unit.
      */
     public double convertFromBaseUnit(double baseValue) {
+        // Apply the inverse conversion to express the common value in this unit.
         return baseValue / conversionFactor;
     }
 }
