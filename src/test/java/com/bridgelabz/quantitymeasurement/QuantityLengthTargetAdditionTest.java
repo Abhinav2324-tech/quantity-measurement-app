@@ -31,6 +31,7 @@ class QuantityLengthTargetAdditionTest {
             double secondValue, LengthUnit secondUnit,
             LengthUnit target, double expected) {
 
+        // Exercise addition in requested unit and check the expected outcome.
         QuantityLength first = new QuantityLength(firstValue, firstUnit);
         QuantityLength second = new QuantityLength(secondValue, secondUnit);
 
@@ -42,6 +43,7 @@ class QuantityLengthTargetAdditionTest {
 
     @Test
     void testChangingOrderWithSameTargetGivesSameResult() {
+        // Exercise changing order with same target gives same result and check the expected outcome.
         QuantityLength foot = new QuantityLength(1.0, FEET);
         QuantityLength inches = new QuantityLength(12.0, INCHES);
 
@@ -51,6 +53,7 @@ class QuantityLengthTargetAdditionTest {
 
     @Test
     void testNullTargetIsRejected() {
+        // Exercise null target is rejected and check the expected outcome.
         QuantityLength foot = new QuantityLength(1.0, FEET);
         QuantityLength inches = new QuantityLength(12.0, INCHES);
 
@@ -60,6 +63,7 @@ class QuantityLengthTargetAdditionTest {
 
     @Test
     void testNullOperandsAreRejectedWithAnExplicitTarget() {
+        // Exercise null operands are rejected with an explicit target and check the expected outcome.
         QuantityLength foot = new QuantityLength(1.0, FEET);
 
         assertThrows(IllegalArgumentException.class,
@@ -70,6 +74,7 @@ class QuantityLengthTargetAdditionTest {
 
     @Test
     void testAllSourceAndTargetUnitCombinations() {
+        // Exercise all source and target unit combinations and check the expected outcome.
         Map<LengthUnit, Double> oneFoot = Map.of(
                 FEET, 1.0,
                 INCHES, 12.0,

@@ -15,11 +15,13 @@ public final class Quantity<U extends IMeasurable> {
 
     public Quantity(double value, U unit) {
 
+        // Store the values needed by the quantity.
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException(
                     "Quantity value must be finite");
         }
 
+        // Reject the operation when the unit is missing.
         if (unit == null) {
             throw new IllegalArgumentException(
                     "Measurement unit cannot be null");
@@ -41,8 +43,10 @@ public final class Quantity<U extends IMeasurable> {
      * Normalizes measurements for equality comparison.
      */
     private BigDecimal comparisonKey() {
+        // Build a comparison value in the common unit using the class's rounding rule.
         double baseValue = unit.convertToBaseUnit(value);
 
+        // Check the converted values are finite before using them.
         if (!Double.isFinite(baseValue)) {
             throw new IllegalArgumentException(
                     "Base value is outside double range");
@@ -59,6 +63,7 @@ public final class Quantity<U extends IMeasurable> {
     @Override
     public boolean equals(Object obj) {
 
+        // Compare this object with the supplied value using the class's equality rules.
         if (this == obj) {
             return true;
         }
@@ -76,6 +81,7 @@ public final class Quantity<U extends IMeasurable> {
 
     @Override
     public int hashCode() {
+        // Derive the hash using the fields that represent this value.
         return 31 * unit.getClass().hashCode()
                 + comparisonKey().hashCode();
     }
@@ -85,6 +91,7 @@ public final class Quantity<U extends IMeasurable> {
      */
     public Quantity<U> convertTo(U targetUnit) {
 
+        // Convert through the common unit before expressing the value in the requested unit.
         validateTargetUnit(targetUnit);
 
         double baseValue = unit.convertToBaseUnit(value);
@@ -108,6 +115,7 @@ public final class Quantity<U extends IMeasurable> {
      */
     public Quantity<U> add(Quantity<U> other, U targetUnit) {
 
+        // Reject the operation when the second operand is missing.
         if (other == null) {
             throw new IllegalArgumentException(
                     "Second quantity cannot be null");
@@ -139,6 +147,7 @@ public final class Quantity<U extends IMeasurable> {
      */
     private void validateTargetUnit(U targetUnit) {
 
+        // Verify that the requested result unit belongs to the compatible measurement category.
         if (targetUnit == null) {
             throw new IllegalArgumentException(
                     "Target unit cannot be null");
@@ -152,6 +161,7 @@ public final class Quantity<U extends IMeasurable> {
 
     private static double roundToTwoDecimals(double number) {
 
+        // Reject non-finite input before applying the calculation.
         if (!Double.isFinite(number)) {
             throw new IllegalArgumentException(
                     "Result is outside double range");
@@ -164,6 +174,7 @@ public final class Quantity<U extends IMeasurable> {
 
     @Override
     public String toString() {
+        // Format the values for display.
         return value + " " + unit.getUnitName();
     }
 }
