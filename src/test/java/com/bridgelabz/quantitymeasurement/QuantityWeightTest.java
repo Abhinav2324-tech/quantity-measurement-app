@@ -1,3 +1,7 @@
+/*
+ * Exercises quantity weight behavior and checks the expected results for the
+ * cases in this use case.
+ */
 
 package com.bridgelabz.quantitymeasurement;
 
@@ -11,6 +15,7 @@ class QuantityWeightTest {
 
     @Test
     void testSameUnitEquality() {
+        // Exercise same unit equality and check the expected outcome.
         assertEquals(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM));
@@ -18,6 +23,7 @@ class QuantityWeightTest {
 
     @Test
     void testDifferentValues() {
+        // Exercise different values and check the expected outcome.
         assertNotEquals(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 new QuantityWeight(2.0, WeightUnit.KILOGRAM));
@@ -25,6 +31,7 @@ class QuantityWeightTest {
 
     @Test
     void testKilogramGramEquality() {
+        // Exercise kilogram gram equality and check the expected outcome.
         assertEquals(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 new QuantityWeight(1000.0, WeightUnit.GRAM));
@@ -32,6 +39,7 @@ class QuantityWeightTest {
 
     @Test
     void testKilogramPoundEquality() {
+        // Exercise kilogram pound equality and check the expected outcome.
         assertEquals(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 new QuantityWeight(2.20462, WeightUnit.POUND));
@@ -39,6 +47,7 @@ class QuantityWeightTest {
 
     @Test
     void testGramPoundEquality() {
+        // Exercise gram pound equality and check the expected outcome.
         assertEquals(
                 new QuantityWeight(453.592, WeightUnit.GRAM),
                 new QuantityWeight(1.0, WeightUnit.POUND));
@@ -46,6 +55,7 @@ class QuantityWeightTest {
 
     @Test
     void testNullComparison() {
+        // Exercise null comparison and check the expected outcome.
         assertNotEquals(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 null);
@@ -53,6 +63,7 @@ class QuantityWeightTest {
 
     @Test
     void testDifferentClassComparison() {
+        // Exercise different class comparison and check the expected outcome.
         assertNotEquals(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 "1.0");
@@ -60,6 +71,7 @@ class QuantityWeightTest {
 
     @Test
     void testSameReference() {
+        // Exercise same reference and check the expected outcome.
         QuantityWeight weight =
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM);
 
@@ -80,6 +92,7 @@ class QuantityWeightTest {
             WeightUnit target,
             double expected) {
 
+        // Exercise weight conversion and check the expected outcome.
         QuantityWeight result =
                 new QuantityWeight(value, source)
                         .convertTo(target);
@@ -90,6 +103,7 @@ class QuantityWeightTest {
 
     @Test
     void testSameUnitAddition() {
+        // Exercise same unit addition and check the expected outcome.
         QuantityWeight result = QuantityWeight.add(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 new QuantityWeight(2.0, WeightUnit.KILOGRAM));
@@ -100,6 +114,7 @@ class QuantityWeightTest {
 
     @Test
     void testCrossUnitAddition() {
+        // Exercise cross unit addition and check the expected outcome.
         QuantityWeight result = QuantityWeight.add(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 new QuantityWeight(500.0, WeightUnit.GRAM));
@@ -110,6 +125,7 @@ class QuantityWeightTest {
 
     @Test
     void testAdditionWithTargetUnit() {
+        // Exercise addition with target unit and check the expected outcome.
         QuantityWeight result = QuantityWeight.add(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM),
                 new QuantityWeight(500.0, WeightUnit.GRAM),
@@ -121,6 +137,7 @@ class QuantityWeightTest {
 
     @Test
     void testAdditionIsCommutative() {
+        // Exercise addition is commutative and check the expected outcome.
         QuantityWeight first =
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM);
 
@@ -134,6 +151,7 @@ class QuantityWeightTest {
 
     @Test
     void testLengthWeightIncompatibility() {
+        // Exercise length weight incompatibility and check the expected outcome.
         QuantityWeight weight =
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM);
 
@@ -145,12 +163,14 @@ class QuantityWeightTest {
 
     @Test
     void testNullUnitRejected() {
+        // Exercise null unit rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new QuantityWeight(1.0, null));
     }
 
     @Test
     void testNaNRejected() {
+        // Exercise na n rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new QuantityWeight(
                         Double.NaN, WeightUnit.KILOGRAM));
@@ -158,6 +178,7 @@ class QuantityWeightTest {
 
     @Test
     void testInfinityRejected() {
+        // Exercise infinity rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new QuantityWeight(
                         Double.POSITIVE_INFINITY,
@@ -166,6 +187,7 @@ class QuantityWeightTest {
 
     @Test
     void testNullTargetRejected() {
+        // Exercise null target rejected and check the expected outcome.
         QuantityWeight weight =
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM);
 
@@ -175,6 +197,7 @@ class QuantityWeightTest {
 
     @Test
     void testZeroAndNegativeAddition() {
+        // Exercise zero and negative addition and check the expected outcome.
         QuantityWeight result = QuantityWeight.add(
                 new QuantityWeight(0.0, WeightUnit.KILOGRAM),
                 new QuantityWeight(-500.0, WeightUnit.GRAM));
@@ -184,6 +207,7 @@ class QuantityWeightTest {
 
     @Test
     void testOriginalObjectsRemainUnchanged() {
+        // Exercise original objects remain unchanged and check the expected outcome.
         QuantityWeight original =
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM);
 
@@ -197,6 +221,7 @@ class QuantityWeightTest {
 
     @Test
     void testEquivalentWeightsHaveSameHashCode() {
+        // Exercise equivalent weights have same hash code and check the expected outcome.
         assertEquals(
                 new QuantityWeight(1.0, WeightUnit.KILOGRAM).hashCode(),
                 new QuantityWeight(1000.0, WeightUnit.GRAM).hashCode());

@@ -10,6 +10,7 @@ import java.util.List;
  */
 public interface IQuantityMeasurementRepository {
 
+    // This signature is part of the contract implemented by the application layer.
     void save(QuantityMeasurementEntity entity);
 
     List<QuantityMeasurementEntity> getAllMeasurements();

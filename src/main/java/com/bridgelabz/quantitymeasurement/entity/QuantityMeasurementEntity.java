@@ -29,6 +29,7 @@ public final class QuantityMeasurementEntity implements Serializable {
             Double divisionResult,
             String errorMessage) {
 
+        // Store the values needed by the quantity measurement entity.
         this.operation = operation;
         this.firstOperand = firstOperand;
         this.secondOperand = secondOperand;
@@ -115,6 +116,7 @@ public final class QuantityMeasurementEntity implements Serializable {
     @Override
     public String toString() {
 
+        // Format the values for display.
         if (hasError()) {
             return operation + " ERROR: " + errorMessage;
         }

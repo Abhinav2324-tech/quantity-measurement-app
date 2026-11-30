@@ -13,6 +13,7 @@ public enum VolumeUnit implements IMeasurable {
     private final double conversionFactor;
 
     VolumeUnit(double conversionFactor) {
+        // Store the values needed by the volume unit.
         this.conversionFactor = conversionFactor;
     }
 
@@ -26,6 +27,7 @@ public enum VolumeUnit implements IMeasurable {
      */
     @Override
     public double convertToBaseUnit(double value) {
+        // Apply this unit's conversion rule to express the value in the common unit.
         return value * conversionFactor;
     }
 
@@ -34,6 +36,7 @@ public enum VolumeUnit implements IMeasurable {
      */
     @Override
     public double convertFromBaseUnit(double baseValue) {
+        // Apply the inverse conversion to express the common value in this unit.
         return baseValue / conversionFactor;
     }
 
