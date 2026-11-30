@@ -1,3 +1,7 @@
+/*
+ * Exercises quantity subtraction division behavior and checks the expected
+ * results for the cases in this use case.
+ */
 
 package com.bridgelabz.quantitymeasurement;
 
@@ -14,6 +18,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testSameUnitSubtraction() {
+        // Exercise same unit subtraction and check the expected outcome.
         Quantity<LengthUnit> result =
                 new Quantity<>(10.0, FEET)
                         .subtract(new Quantity<>(5.0, FEET));
@@ -24,6 +29,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testCrossUnitSubtraction() {
+        // Exercise cross unit subtraction and check the expected outcome.
         Quantity<LengthUnit> result =
                 new Quantity<>(10.0, FEET)
                         .subtract(new Quantity<>(6.0, INCHES));
@@ -34,6 +40,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testSubtractionWithTargetUnit() {
+        // Exercise subtraction with target unit and check the expected outcome.
         Quantity<LengthUnit> result =
                 new Quantity<>(10.0, FEET)
                         .subtract(
@@ -46,6 +53,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testWeightSubtraction() {
+        // Exercise weight subtraction and check the expected outcome.
         Quantity<WeightUnit> result =
                 new Quantity<>(10.0, WeightUnit.KILOGRAM)
                         .subtract(
@@ -56,6 +64,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testVolumeSubtraction() {
+        // Exercise volume subtraction and check the expected outcome.
         Quantity<VolumeUnit> result =
                 new Quantity<>(5.0, VolumeUnit.LITRE)
                         .subtract(
@@ -66,6 +75,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testNegativeSubtraction() {
+        // Exercise negative subtraction and check the expected outcome.
         Quantity<LengthUnit> result =
                 new Quantity<>(5.0, FEET)
                         .subtract(new Quantity<>(10.0, FEET));
@@ -75,6 +85,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testSubtractionResultingInZero() {
+        // Exercise subtraction resulting in zero and check the expected outcome.
         Quantity<LengthUnit> result =
                 new Quantity<>(10.0, FEET)
                         .subtract(new Quantity<>(120.0, INCHES));
@@ -84,6 +95,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testSubtractionWithNegativeOperand() {
+        // Exercise subtraction with negative operand and check the expected outcome.
         Quantity<LengthUnit> result =
                 new Quantity<>(5.0, FEET)
                         .subtract(new Quantity<>(-2.0, FEET));
@@ -93,6 +105,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testSubtractionNonCommutative() {
+        // Exercise subtraction non commutative and check the expected outcome.
         Quantity<LengthUnit> first =
                 new Quantity<>(10.0, FEET);
 
@@ -106,6 +119,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testNullSubtractionOperand() {
+        // Exercise null subtraction operand and check the expected outcome.
         Quantity<LengthUnit> quantity =
                 new Quantity<>(10.0, FEET);
 
@@ -115,6 +129,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testNullSubtractionTarget() {
+        // Exercise null subtraction target and check the expected outcome.
         Quantity<LengthUnit> quantity =
                 new Quantity<>(10.0, FEET);
 
@@ -125,6 +140,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testChainedSubtraction() {
+        // Exercise chained subtraction and check the expected outcome.
         Quantity<LengthUnit> result =
                 new Quantity<>(10.0, FEET)
                         .subtract(new Quantity<>(2.0, FEET))
@@ -153,6 +169,7 @@ class QuantitySubtractionDivisionTest {
             LengthUnit secondUnit,
             double expected) {
 
+        // Exercise length division and check the expected outcome.
         Quantity<LengthUnit> first =
                 new Quantity<>(firstValue, firstUnit);
 
@@ -164,6 +181,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testWeightDivision() {
+        // Exercise weight division and check the expected outcome.
         Quantity<WeightUnit> first =
                 new Quantity<>(2000.0, WeightUnit.GRAM);
 
@@ -175,6 +193,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testVolumeDivision() {
+        // Exercise volume division and check the expected outcome.
         Quantity<VolumeUnit> first =
                 new Quantity<>(1000.0, VolumeUnit.MILLILITRE);
 
@@ -186,6 +205,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testDivisionByZero() {
+        // Exercise division by zero and check the expected outcome.
         Quantity<LengthUnit> first =
                 new Quantity<>(10.0, FEET);
 
@@ -198,6 +218,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testNullDivisionOperand() {
+        // Exercise null division operand and check the expected outcome.
         Quantity<LengthUnit> first =
                 new Quantity<>(10.0, FEET);
 
@@ -207,6 +228,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testDivisionNonCommutative() {
+        // Exercise division non commutative and check the expected outcome.
         Quantity<LengthUnit> first =
                 new Quantity<>(10.0, FEET);
 
@@ -220,6 +242,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testDivisionLargeRatio() {
+        // Exercise division large ratio and check the expected outcome.
         Quantity<WeightUnit> first =
                 new Quantity<>(1000000.0, WeightUnit.KILOGRAM);
 
@@ -231,6 +254,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testDivisionSmallRatio() {
+        // Exercise division small ratio and check the expected outcome.
         Quantity<WeightUnit> first =
                 new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
@@ -244,6 +268,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testSubtractionAdditionInverse() {
+        // Exercise subtraction addition inverse and check the expected outcome.
         Quantity<LengthUnit> first =
                 new Quantity<>(10.0, FEET);
 
@@ -255,6 +280,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testSubtractionImmutability() {
+        // Exercise subtraction immutability and check the expected outcome.
         Quantity<LengthUnit> original =
                 new Quantity<>(10.0, FEET);
 
@@ -270,6 +296,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testDivisionImmutability() {
+        // Exercise division immutability and check the expected outcome.
         Quantity<LengthUnit> original =
                 new Quantity<>(10.0, FEET);
 
@@ -285,6 +312,7 @@ class QuantitySubtractionDivisionTest {
 
     @Test
     void testSubtractThenDivide() {
+        // Exercise subtract then divide and check the expected outcome.
         Quantity<LengthUnit> result =
                 new Quantity<>(10.0, FEET)
                         .subtract(new Quantity<>(2.0, FEET));

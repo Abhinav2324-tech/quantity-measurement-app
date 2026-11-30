@@ -1,3 +1,7 @@
+/*
+ * Exercises quantity behavior and checks the expected results for the cases
+ * in this use case.
+ */
 
 package com.bridgelabz.quantitymeasurement;
 
@@ -9,6 +13,7 @@ class QuantityTest {
 
     @Test
     void testLengthEquality() {
+        // Exercise length equality and check the expected outcome.
         Quantity<LengthUnit> first =
                 new Quantity<>(1.0, LengthUnit.FEET);
 
@@ -20,6 +25,7 @@ class QuantityTest {
 
     @Test
     void testWeightEquality() {
+        // Exercise weight equality and check the expected outcome.
         Quantity<WeightUnit> first =
                 new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
@@ -31,6 +37,7 @@ class QuantityTest {
 
     @Test
     void testPoundKilogramEquality() {
+        // Exercise pound kilogram equality and check the expected outcome.
         assertEquals(
                 new Quantity<>(1.0, WeightUnit.KILOGRAM),
                 new Quantity<>(2.20462, WeightUnit.POUND));
@@ -38,6 +45,7 @@ class QuantityTest {
 
     @Test
     void testDifferentCategoriesNotEqual() {
+        // Exercise different categories not equal and check the expected outcome.
         Quantity<LengthUnit> length =
                 new Quantity<>(1.0, LengthUnit.FEET);
 
@@ -49,6 +57,7 @@ class QuantityTest {
 
     @Test
     void testLengthConversion() {
+        // Exercise length conversion and check the expected outcome.
         Quantity<LengthUnit> length =
                 new Quantity<>(1.0, LengthUnit.FEET);
 
@@ -61,6 +70,7 @@ class QuantityTest {
 
     @Test
     void testWeightConversion() {
+        // Exercise weight conversion and check the expected outcome.
         Quantity<WeightUnit> weight =
                 new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
@@ -73,6 +83,7 @@ class QuantityTest {
 
     @Test
     void testConversionRounding() {
+        // Exercise conversion rounding and check the expected outcome.
         Quantity<LengthUnit> length =
                 new Quantity<>(1.0, LengthUnit.FEET);
 
@@ -84,6 +95,7 @@ class QuantityTest {
 
     @Test
     void testLengthAddition() {
+        // Exercise length addition and check the expected outcome.
         Quantity<LengthUnit> first =
                 new Quantity<>(1.0, LengthUnit.FEET);
 
@@ -98,6 +110,7 @@ class QuantityTest {
 
     @Test
     void testWeightAddition() {
+        // Exercise weight addition and check the expected outcome.
         Quantity<WeightUnit> first =
                 new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
@@ -113,12 +126,14 @@ class QuantityTest {
 
     @Test
     void testNullUnitRejected() {
+        // Exercise null unit rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new Quantity<>(1.0, null));
     }
 
     @Test
     void testNaNRejected() {
+        // Exercise na n rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new Quantity<>(
                         Double.NaN, LengthUnit.FEET));
@@ -126,6 +141,7 @@ class QuantityTest {
 
     @Test
     void testNullTargetRejected() {
+        // Exercise null target rejected and check the expected outcome.
         Quantity<LengthUnit> length =
                 new Quantity<>(1.0, LengthUnit.FEET);
 
@@ -135,6 +151,7 @@ class QuantityTest {
 
     @Test
     void testOriginalObjectUnchanged() {
+        // Exercise original object unchanged and check the expected outcome.
         Quantity<WeightUnit> original =
                 new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
@@ -148,6 +165,7 @@ class QuantityTest {
 
     @Test
     void testEquivalentQuantitiesHaveSameHashCode() {
+        // Exercise equivalent quantities have same hash code and check the expected outcome.
         assertEquals(
                 new Quantity<>(1.0, LengthUnit.FEET).hashCode(),
                 new Quantity<>(12.0, LengthUnit.INCHES).hashCode());

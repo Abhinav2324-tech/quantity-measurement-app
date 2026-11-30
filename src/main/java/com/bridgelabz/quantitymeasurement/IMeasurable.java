@@ -39,6 +39,7 @@ public interface IMeasurable {
      */
     default void validateOperationSupport(String operation) {
 
+        // Look up the unit name used by this operation.
         boolean supported = switch (operation.toUpperCase()) {
             case "ADD", "ADDITION" -> supportsAddition();
             case "SUBTRACT", "SUBTRACTION" -> supportsSubtraction();

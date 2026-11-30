@@ -34,6 +34,7 @@ public enum TemperatureUnit implements IMeasurable {
             DoubleUnaryOperator toBase,
             DoubleUnaryOperator fromBase) {
 
+        // Store the values needed by the temperature unit.
         this.toBase = toBase;
         this.fromBase = fromBase;
     }
@@ -52,6 +53,7 @@ public enum TemperatureUnit implements IMeasurable {
      */
     @Override
     public double convertToBaseUnit(double value) {
+        // Apply this unit's conversion rule to express the value in the common unit.
         return toBase.applyAsDouble(value);
     }
 
@@ -60,6 +62,7 @@ public enum TemperatureUnit implements IMeasurable {
      */
     @Override
     public double convertFromBaseUnit(double baseValue) {
+        // Apply the inverse conversion to express the common value in this unit.
         return fromBase.applyAsDouble(baseValue);
     }
 
@@ -75,6 +78,7 @@ public enum TemperatureUnit implements IMeasurable {
 
     @Override
     public void validateOperationSupport(String operation) {
+        // Reject operations that this temperature unit does not support.
         throw new UnsupportedOperationException(
                 "Temperature does not support "
                         + operation.toLowerCase()
