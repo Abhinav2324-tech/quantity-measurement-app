@@ -8,6 +8,7 @@ package com.bridgelabz.quantitymeasurement;
  */
 public interface IMeasurable {
 
+    // This signature is part of the contract implemented by the application layer.
     double getConversionFactor();
 
     double convertToBaseUnit(double value);
