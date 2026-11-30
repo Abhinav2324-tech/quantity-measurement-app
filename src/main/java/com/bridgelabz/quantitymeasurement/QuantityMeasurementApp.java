@@ -47,6 +47,7 @@ public class QuantityMeasurementApp {
         return QuantityLength.add(first, second);
     }
     public static void main(String[] args) {
+        // Run the sample and display the result at the command line.
         demonstrateFeetEquality();
         demonstrateInchesEquality();
         demonstrateFeetInchesComparison();

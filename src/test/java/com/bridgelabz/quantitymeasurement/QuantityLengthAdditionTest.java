@@ -31,6 +31,7 @@ class QuantityLengthAdditionTest {
             double secondValue, LengthUnit secondUnit,
             double expectedValue) {
 
+        // Exercise addition uses first unit and check the expected outcome.
         QuantityLength first = new QuantityLength(firstValue, firstUnit);
         QuantityLength second = new QuantityLength(secondValue, secondUnit);
         QuantityLength result = first.add(second);
@@ -41,6 +42,7 @@ class QuantityLengthAdditionTest {
 
     @Test
     void testChangingOrderPreservesPhysicalLength() {
+        // Exercise changing order preserves physical length and check the expected outcome.
         QuantityLength foot = new QuantityLength(1.0, FEET);
         QuantityLength inches = new QuantityLength(12.0, INCHES);
 
@@ -50,6 +52,7 @@ class QuantityLengthAdditionTest {
 
     @Test
     void testAdditionDoesNotChangeTheOriginalOperands() {
+        // Exercise addition does not change the original operands and check the expected outcome.
         QuantityLength first = new QuantityLength(1.0, FEET);
         QuantityLength second = new QuantityLength(12.0, INCHES);
 
@@ -64,12 +67,14 @@ class QuantityLengthAdditionTest {
 
     @Test
     void testNullFirstOperandIsRejected() {
+        // Exercise null first operand is rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> QuantityLength.add(null, new QuantityLength(1.0, FEET)));
     }
 
     @Test
     void testNullSecondOperandIsRejected() {
+        // Exercise null second operand is rejected and check the expected outcome.
         QuantityLength first = new QuantityLength(1.0, FEET);
 
         assertThrows(IllegalArgumentException.class, () -> first.add(null));
@@ -77,6 +82,7 @@ class QuantityLengthAdditionTest {
 
     @Test
     void testAdditionOverflowIsRejected() {
+        // Exercise addition overflow is rejected and check the expected outcome.
         QuantityLength large = new QuantityLength(Double.MAX_VALUE, FEET);
 
         assertThrows(IllegalArgumentException.class, () -> large.add(large));

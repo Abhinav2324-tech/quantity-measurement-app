@@ -12,6 +12,7 @@ public enum LengthUnit {
     private final double conversionFactor;
 
     LengthUnit(double conversionFactor) {
+        // Store the values needed by the length unit.
         this.conversionFactor = conversionFactor;
     }
 
