@@ -1,3 +1,7 @@
+/*
+ * Exercises quantity n tier architecture behavior and checks the expected
+ * results for the cases in this use case.
+ */
 
 package com.bridgelabz.quantitymeasurement;
 
@@ -33,40 +37,48 @@ class QuantityNTierArchitectureTest {
 
         @Override
         public void save(QuantityMeasurementEntity entity) {
+            // Exercise save and check the expected outcome.
             records.add(entity);
         }
 
         @Override
         public List<QuantityMeasurementEntity> getAllMeasurements() {
+            // Exercise get all measurements and check the expected outcome.
             return new ArrayList<>(records);
         }
     }
 
     @BeforeEach
     void setUp() {
+        // Prepare an independent fixture for the checks in this class.
         repository = new TestRepository();
         service = new QuantityMeasurementServiceImpl(repository);
         controller = new QuantityMeasurementController(service);
     }
 
     private QuantityDTO length(double value, String unit) {
+        // Exercise length and check the expected outcome.
         return new QuantityDTO(value, "LENGTH", unit);
     }
 
     private QuantityDTO weight(double value, String unit) {
+        // Exercise weight and check the expected outcome.
         return new QuantityDTO(value, "WEIGHT", unit);
     }
 
     private QuantityDTO volume(double value, String unit) {
+        // Exercise volume and check the expected outcome.
         return new QuantityDTO(value, "VOLUME", unit);
     }
 
     private QuantityDTO temperature(double value, String unit) {
+        // Exercise temperature and check the expected outcome.
         return new QuantityDTO(value, "TEMPERATURE", unit);
     }
 
     @Test
     void testDTOStoresMeasurementData() {
+        // Exercise DTO stores measurement data and check the expected outcome.
         QuantityDTO dto = length(10.0, "FEET");
 
         assertEquals(10.0, dto.getValue());
@@ -76,6 +88,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testDTONullUnitRejected() {
+        // Exercise DTO null unit rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new QuantityDTO(
                         10.0, "LENGTH", null));
@@ -83,6 +96,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceSameUnitEquality() {
+        // Exercise service same unit equality and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.compare(
                         length(10.0, "FEET"),
@@ -95,6 +109,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceCrossUnitEquality() {
+        // Exercise service cross unit equality and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.compare(
                         length(1.0, "FEET"),
@@ -106,6 +121,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceConversion() {
+        // Exercise service conversion and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.convert(
                         length(1.0, "FEET"),
@@ -120,6 +136,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceAddition() {
+        // Exercise service addition and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.add(
                         length(1.0, "FEET"),
@@ -133,6 +150,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceSubtraction() {
+        // Exercise service subtraction and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.subtract(
                         length(10.0, "FEET"),
@@ -146,6 +164,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceDivision() {
+        // Exercise service division and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.divide(
                         length(24.0, "INCHES"),
@@ -158,6 +177,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceWeightOperation() {
+        // Exercise service weight operation and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.add(
                         weight(1.0, "KILOGRAM"),
@@ -170,6 +190,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceVolumeOperation() {
+        // Exercise service volume operation and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.add(
                         volume(1.0, "LITRE"),
@@ -182,6 +203,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testServiceTemperatureEquality() {
+        // Exercise service temperature equality and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.compare(
                         temperature(0.0, "CELSIUS"),
@@ -194,6 +216,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testTemperatureAdditionProducesErrorEntity() {
+        // Exercise temperature addition produces error entity and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.add(
                         temperature(100.0, "CELSIUS"),
@@ -206,6 +229,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testDivisionByZeroProducesErrorEntity() {
+        // Exercise division by zero produces error entity and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.divide(
                         length(10.0, "FEET"),
@@ -218,6 +242,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testCrossCategoryOperationRejected() {
+        // Exercise cross category operation rejected and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.add(
                         length(10.0, "FEET"),
@@ -229,6 +254,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testInvalidUnitProducesErrorEntity() {
+        // Exercise invalid unit produces error entity and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.convert(
                         length(10.0, "FEET"),
@@ -239,6 +265,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testNullDTOProducesErrorEntity() {
+        // Exercise null DTO produces error entity and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.convert(null, "INCHES");
 
@@ -247,6 +274,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testRepositorySavesSuccessfulOperation() {
+        // Exercise repository saves successful operation and check the expected outcome.
         service.add(
                 length(1.0, "FEET"),
                 length(1.0, "FEET"),
@@ -258,6 +286,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testRepositorySavesFailedOperation() {
+        // Exercise repository saves failed operation and check the expected outcome.
         service.divide(
                 length(1.0, "FEET"),
                 length(0.0, "FEET"));
@@ -271,6 +300,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testControllerDelegatesAddition() {
+        // Exercise controller delegates addition and check the expected outcome.
         QuantityMeasurementEntity result =
                 controller.performAddition(
                         length(1.0, "FEET"),
@@ -283,6 +313,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testControllerDelegatesConversion() {
+        // Exercise controller delegates conversion and check the expected outcome.
         QuantityMeasurementEntity result =
                 controller.performConversion(
                         length(2.0, "FEET"),
@@ -294,18 +325,21 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testNullServiceRejected() {
+        // Exercise null service rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new QuantityMeasurementController(null));
     }
 
     @Test
     void testNullRepositoryRejected() {
+        // Exercise null repository rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new QuantityMeasurementServiceImpl(null));
     }
 
     @Test
     void testEntityStoresOperationType() {
+        // Exercise entity stores operation type and check the expected outcome.
         QuantityMeasurementEntity result =
                 service.add(
                         length(1.0, "FEET"),
@@ -317,6 +351,7 @@ class QuantityNTierArchitectureTest {
 
     @Test
     void testEndToEndControllerServiceRepository() {
+        // Exercise end to end controller service repository and check the expected outcome.
         QuantityMeasurementEntity result =
                 controller.performSubtraction(
                         volume(5.0, "LITRE"),

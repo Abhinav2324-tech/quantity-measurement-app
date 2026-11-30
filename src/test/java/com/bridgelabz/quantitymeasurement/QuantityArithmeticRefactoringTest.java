@@ -1,3 +1,7 @@
+/*
+ * Exercises quantity arithmetic refactoring behavior and checks the expected
+ * results for the cases in this use case.
+ */
 
 package com.bridgelabz.quantitymeasurement;
 
@@ -10,6 +14,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testAdditionBehaviorPreserved() {
+        // Exercise addition behavior preserved and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(1.0, FEET);
         Quantity<LengthUnit> second = new Quantity<>(12.0, INCHES);
 
@@ -21,6 +26,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testAdditionWithExplicitTarget() {
+        // Exercise addition with explicit target and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(1.0, FEET);
         Quantity<LengthUnit> second = new Quantity<>(12.0, INCHES);
 
@@ -32,6 +38,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testSubtractionBehaviorPreserved() {
+        // Exercise subtraction behavior preserved and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(10.0, FEET);
         Quantity<LengthUnit> second = new Quantity<>(6.0, INCHES);
 
@@ -43,6 +50,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testSubtractionWithExplicitTarget() {
+        // Exercise subtraction with explicit target and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(10.0, FEET);
         Quantity<LengthUnit> second = new Quantity<>(6.0, INCHES);
 
@@ -54,6 +62,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testDivisionBehaviorPreserved() {
+        // Exercise division behavior preserved and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(24.0, INCHES);
         Quantity<LengthUnit> second = new Quantity<>(2.0, FEET);
 
@@ -62,6 +71,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testNullValidationConsistency() {
+        // Exercise null validation consistency and check the expected outcome.
         Quantity<LengthUnit> quantity = new Quantity<>(10.0, FEET);
 
         IllegalArgumentException addException =
@@ -85,6 +95,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testNullTargetValidation() {
+        // Exercise null target validation and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(10.0, FEET);
         Quantity<LengthUnit> second = new Quantity<>(5.0, FEET);
 
@@ -97,6 +108,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testDivisionByZero() {
+        // Exercise division by zero and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(10.0, FEET);
         Quantity<LengthUnit> zero = new Quantity<>(0.0, FEET);
 
@@ -106,6 +118,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testWeightArithmetic() {
+        // Exercise weight arithmetic and check the expected outcome.
         Quantity<WeightUnit> first =
                 new Quantity<>(10.0, WeightUnit.KILOGRAM);
 
@@ -119,6 +132,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testVolumeArithmetic() {
+        // Exercise volume arithmetic and check the expected outcome.
         Quantity<VolumeUnit> first =
                 new Quantity<>(5.0, VolumeUnit.LITRE);
 
@@ -132,6 +146,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testAdditionAndSubtractionRounding() {
+        // Exercise addition and subtraction rounding and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(1.0, FEET);
         Quantity<LengthUnit> second = new Quantity<>(1.0, INCHES);
 
@@ -141,6 +156,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testDivisionDoesNotRoundToTwoDecimals() {
+        // Exercise division does not round to two decimals and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(1.0, FEET);
         Quantity<LengthUnit> second = new Quantity<>(3.0, FEET);
 
@@ -149,6 +165,7 @@ class QuantityArithmeticRefactoringTest {
 
     @Test
     void testOriginalObjectsRemainUnchanged() {
+        // Exercise original objects remain unchanged and check the expected outcome.
         Quantity<LengthUnit> first = new Quantity<>(10.0, FEET);
         Quantity<LengthUnit> second = new Quantity<>(2.0, FEET);
 

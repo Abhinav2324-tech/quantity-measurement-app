@@ -39,6 +39,7 @@ public interface IMeasurable {
      */
     default void validateOperationSupport(String operation) {
 
+        // Look up the unit name used by this operation.
         boolean supported = switch (operation.toUpperCase()) {
             case "ADD", "ADDITION" -> supportsAddition();
             case "SUBTRACT", "SUBTRACTION" -> supportsSubtraction();
@@ -57,6 +58,7 @@ public interface IMeasurable {
      * UC15: Identifies the measurement category.
      */
     default String getMeasurementType() {
+        // Look up the simple name used by this operation.
         return getClass()
                 .getSimpleName()
                 .replace("Unit", "")
@@ -69,6 +71,7 @@ public interface IMeasurable {
 
     default IMeasurable getUnitInstance(String unitName) {
 
+        // Look up the declaring class used by this operation.
         if (unitName == null || unitName.isBlank()) {
             throw new IllegalArgumentException(
                     "Unit name cannot be null or empty");
@@ -83,10 +86,12 @@ public interface IMeasurable {
 
         Object[] availableUnits = enumClass.getEnumConstants();
 
+        // Visit each candidate in the available units.
         for (Object candidate : availableUnits) {
 
             IMeasurable measurable = (IMeasurable) candidate;
 
+            // Use the comparison result to select the matching case.
             if (measurable.getUnitName()
                     .equalsIgnoreCase(unitName.trim())) {
                 return measurable;

@@ -9,6 +9,7 @@ import com.bridgelabz.quantitymeasurement.entity.QuantityMeasurementEntity;
  */
 public interface IQuantityMeasurementService {
 
+    // This signature is part of the contract implemented by the application layer.
     QuantityMeasurementEntity compare(
             QuantityDTO first, QuantityDTO second);
 

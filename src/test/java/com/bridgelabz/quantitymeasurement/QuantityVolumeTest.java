@@ -1,3 +1,7 @@
+/*
+ * Exercises quantity volume behavior and checks the expected results for the
+ * cases in this use case.
+ */
 
 package com.bridgelabz.quantitymeasurement;
 
@@ -12,6 +16,7 @@ class QuantityVolumeTest {
 
     @Test
     void testSameUnitEquality() {
+        // Exercise same unit equality and check the expected outcome.
         assertEquals(
                 new Quantity<>(1.0, LITRE),
                 new Quantity<>(1.0, LITRE));
@@ -19,6 +24,7 @@ class QuantityVolumeTest {
 
     @Test
     void testDifferentValues() {
+        // Exercise different values and check the expected outcome.
         assertNotEquals(
                 new Quantity<>(1.0, LITRE),
                 new Quantity<>(2.0, LITRE));
@@ -26,6 +32,7 @@ class QuantityVolumeTest {
 
     @Test
     void testLitreMillilitreEquality() {
+        // Exercise litre millilitre equality and check the expected outcome.
         assertEquals(
                 new Quantity<>(1.0, LITRE),
                 new Quantity<>(1000.0, MILLILITRE));
@@ -33,6 +40,7 @@ class QuantityVolumeTest {
 
     @Test
     void testLitreGallonEquality() {
+        // Exercise litre gallon equality and check the expected outcome.
         assertEquals(
                 new Quantity<>(3.78541, LITRE),
                 new Quantity<>(1.0, GALLON));
@@ -40,6 +48,7 @@ class QuantityVolumeTest {
 
     @Test
     void testApproximateGallonEquality() {
+        // Exercise approximate gallon equality and check the expected outcome.
         assertEquals(
                 new Quantity<>(1.0, LITRE),
                 new Quantity<>(0.264172, GALLON));
@@ -47,6 +56,7 @@ class QuantityVolumeTest {
 
     @Test
     void testSymmetricEquality() {
+        // Exercise symmetric equality and check the expected outcome.
         Quantity<VolumeUnit> first =
                 new Quantity<>(1.0, LITRE);
 
@@ -59,6 +69,7 @@ class QuantityVolumeTest {
 
     @Test
     void testDifferentCategoriesNotEqual() {
+        // Exercise different categories not equal and check the expected outcome.
         Quantity<VolumeUnit> volume =
                 new Quantity<>(1.0, LITRE);
 
@@ -84,6 +95,7 @@ class QuantityVolumeTest {
             VolumeUnit target,
             double expected) {
 
+        // Exercise volume conversion and check the expected outcome.
         Quantity<VolumeUnit> result =
                 new Quantity<>(value, source).convertTo(target);
 
@@ -93,6 +105,7 @@ class QuantityVolumeTest {
 
     @Test
     void testSameUnitAddition() {
+        // Exercise same unit addition and check the expected outcome.
         Quantity<VolumeUnit> result =
                 new Quantity<>(1.0, LITRE)
                         .add(new Quantity<>(2.0, LITRE));
@@ -103,6 +116,7 @@ class QuantityVolumeTest {
 
     @Test
     void testCrossUnitAddition() {
+        // Exercise cross unit addition and check the expected outcome.
         Quantity<VolumeUnit> result =
                 new Quantity<>(1.0, LITRE)
                         .add(new Quantity<>(1000.0, MILLILITRE));
@@ -113,6 +127,7 @@ class QuantityVolumeTest {
 
     @Test
     void testAdditionWithExplicitTargetUnit() {
+        // Exercise addition with explicit target unit and check the expected outcome.
         Quantity<VolumeUnit> result =
                 new Quantity<>(1.0, LITRE)
                         .add(new Quantity<>(1000.0, MILLILITRE),
@@ -124,6 +139,7 @@ class QuantityVolumeTest {
 
     @Test
     void testGallonLitreAddition() {
+        // Exercise gallon litre addition and check the expected outcome.
         Quantity<VolumeUnit> result =
                 new Quantity<>(1.0, GALLON)
                         .add(new Quantity<>(3.78541, LITRE));
@@ -134,6 +150,7 @@ class QuantityVolumeTest {
 
     @Test
     void testNegativeAddition() {
+        // Exercise negative addition and check the expected outcome.
         Quantity<VolumeUnit> result =
                 new Quantity<>(5.0, LITRE)
                         .add(new Quantity<>(-2000.0, MILLILITRE));
@@ -143,12 +160,14 @@ class QuantityVolumeTest {
 
     @Test
     void testNullUnitRejected() {
+        // Exercise null unit rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new Quantity<VolumeUnit>(1.0, null));
     }
 
     @Test
     void testNullTargetRejected() {
+        // Exercise null target rejected and check the expected outcome.
         Quantity<VolumeUnit> volume =
                 new Quantity<>(1.0, LITRE);
 
@@ -158,6 +177,7 @@ class QuantityVolumeTest {
 
     @Test
     void testNaNRejected() {
+        // Exercise na n rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> new Quantity<>(
                         Double.NaN, LITRE));
@@ -165,6 +185,7 @@ class QuantityVolumeTest {
 
     @Test
     void testOriginalObjectUnchanged() {
+        // Exercise original object unchanged and check the expected outcome.
         Quantity<VolumeUnit> original =
                 new Quantity<>(1.0, LITRE);
 
@@ -178,6 +199,7 @@ class QuantityVolumeTest {
 
     @Test
     void testEquivalentVolumesHaveSameHashCode() {
+        // Exercise equivalent volumes have same hash code and check the expected outcome.
         assertEquals(
                 new Quantity<>(1.0, LITRE).hashCode(),
                 new Quantity<>(1000.0, MILLILITRE).hashCode());
