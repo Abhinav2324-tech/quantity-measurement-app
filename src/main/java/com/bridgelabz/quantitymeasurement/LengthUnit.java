@@ -16,6 +16,7 @@ public enum LengthUnit implements IMeasurable {
     private final BigDecimal inchesPerUnit;
 
     LengthUnit(double inchesPerUnit) {
+        // Store the values needed by the length unit.
         this.inchesPerUnit = BigDecimal.valueOf(inchesPerUnit);
     }
 
@@ -24,10 +25,12 @@ public enum LengthUnit implements IMeasurable {
     }
 
     public double convertToBaseUnit(double value) {
+        // Apply this unit's conversion rule to express the value in the common unit.
         return convertToBaseUnit(BigDecimal.valueOf(value)).doubleValue();
     }
 
     public double convertFromBaseUnit(double baseValue) {
+        // Apply the inverse conversion to express the common value in this unit.
         return convertFromBaseUnit(BigDecimal.valueOf(baseValue)).doubleValue();
     }
 
@@ -37,10 +40,12 @@ public enum LengthUnit implements IMeasurable {
     }
 
     BigDecimal convertToBaseUnit(BigDecimal value) {
+        // Apply this unit's conversion rule to express the value in the common unit.
         return toInches(value).divide(INCHES_PER_FOOT, MathContext.DECIMAL128);
     }
 
     BigDecimal convertFromBaseUnit(BigDecimal baseValue) {
+        // Apply the inverse conversion to express the common value in this unit.
         return baseValue.multiply(INCHES_PER_FOOT)
                 .divide(inchesPerUnit, MathContext.DECIMAL128);
     }
