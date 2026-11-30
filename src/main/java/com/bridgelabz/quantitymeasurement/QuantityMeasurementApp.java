@@ -10,11 +10,13 @@ public class QuantityMeasurementApp {
         private final double value;
 
         public Feet(double value) {
+            // Store the values needed by the feet.
             this.value = value;
         }
 
         @Override
         public boolean equals(Object obj) {
+            // Compare this object with the supplied value using the class's equality rules.
             if (this == obj) {
                 return true;
             }
@@ -29,11 +31,13 @@ public class QuantityMeasurementApp {
 
         @Override
         public int hashCode() {
+            // Derive the hash using the fields that represent this value.
             return Double.hashCode(value);
         }
     }
 
     public static void main(String[] args) {
+        // Run the sample and display the result at the command line.
         Feet first = new Feet(1.0);
         Feet second = new Feet(1.0);
 
