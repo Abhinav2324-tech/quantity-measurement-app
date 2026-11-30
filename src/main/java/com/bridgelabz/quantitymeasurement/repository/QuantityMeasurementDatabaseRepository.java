@@ -23,6 +23,7 @@ public final class QuantityMeasurementDatabaseRepository
     public QuantityMeasurementDatabaseRepository(
             ConnectionPool pool) {
 
+        // Store the values needed by the quantity measurement database repository.
         if (pool == null) {
             throw new IllegalArgumentException(
                     "ConnectionPool cannot be null");
@@ -37,10 +38,12 @@ public final class QuantityMeasurementDatabaseRepository
      */
     private void initializeSchema() {
 
+        // Prepare the database objects used to store measurement history.
         try (InputStream input = getClass()
                 .getClassLoader()
                 .getResourceAsStream("db/schema.sql")) {
 
+            // Reject the operation when the input is missing.
             if (input == null) {
                 throw new DatabaseException(
                         "Database schema.sql not found");
@@ -50,6 +53,7 @@ public final class QuantityMeasurementDatabaseRepository
                     input.readAllBytes(),
                     StandardCharsets.UTF_8);
 
+            // Keep the database resources scoped to this operation so they close when it finishes.
             try (Connection connection = pool.getConnection();
                  Statement statement = connection.createStatement()) {
 
@@ -78,6 +82,7 @@ public final class QuantityMeasurementDatabaseRepository
             int startIndex,
             QuantityDTO quantity) throws SQLException {
 
+        // Bind a quantity's values to the corresponding JDBC statement parameters.
         if (quantity == null) {
             statement.setNull(startIndex, Types.DOUBLE);
             statement.setNull(startIndex + 1, Types.VARCHAR);
@@ -95,6 +100,7 @@ public final class QuantityMeasurementDatabaseRepository
     @Override
     public void save(QuantityMeasurementEntity entity) {
 
+        // Use a database connection and bind the supplied values to the statement.
         if (entity == null) {
             throw new IllegalArgumentException(
                     "Measurement entity cannot be null");
@@ -116,6 +122,7 @@ public final class QuantityMeasurementDatabaseRepository
                 VALUES (?, ?)
                 """;
 
+        // Keep the database resources scoped to this operation so they close when it finishes.
         try (Connection connection = pool.getConnection()) {
 
             connection.setAutoCommit(false);
@@ -170,6 +177,7 @@ public final class QuantityMeasurementDatabaseRepository
                     }
                 }
 
+                // Keep the database resources scoped to this operation so they close when it finishes.
                 try (PreparedStatement statement =
                              connection.prepareStatement(insertHistory)) {
 
@@ -206,9 +214,11 @@ public final class QuantityMeasurementDatabaseRepository
             ResultSet result,
             String prefix) throws SQLException {
 
+        // Rebuild the quantity fields associated with the result row.
         Object storedValue =
                 result.getObject(prefix + "_value");
 
+        // Handle the missing stored value before the normal processing path.
         if (storedValue == null) {
             return null;
         }
@@ -227,6 +237,7 @@ public final class QuantityMeasurementDatabaseRepository
     private QuantityMeasurementEntity mapEntity(
             ResultSet result) throws SQLException {
 
+        // Translate the JDBC result columns into a measurement history record.
         String operation = result.getString("operation_type");
 
         QuantityDTO first =
@@ -270,9 +281,11 @@ public final class QuantityMeasurementDatabaseRepository
             String sql,
             String parameter) {
 
+        // Use a database connection and bind the supplied values to the statement.
         List<QuantityMeasurementEntity> measurements =
                 new ArrayList<>();
 
+        // Keep the database resources scoped to this operation so they close when it finishes.
         try (Connection connection = pool.getConnection();
              PreparedStatement statement =
                      connection.prepareStatement(sql)) {
@@ -335,11 +348,13 @@ public final class QuantityMeasurementDatabaseRepository
     @Override
     public long getTotalCount() {
 
+        // Use a database connection and bind the supplied values to the statement.
         String sql = """
                 SELECT COUNT(*)
                 FROM quantity_measurement_entity
                 """;
 
+        // Keep the database resources scoped to this operation so they close when it finishes.
         try (Connection connection = pool.getConnection();
              PreparedStatement statement =
                      connection.prepareStatement(sql);
@@ -358,6 +373,7 @@ public final class QuantityMeasurementDatabaseRepository
     @Override
     public void deleteAll() {
 
+        // Use a database connection and bind the supplied values to the statement.
         try (Connection connection = pool.getConnection()) {
 
             connection.setAutoCommit(false);

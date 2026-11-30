@@ -11,6 +11,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class QuantityMeasurementApplication {
 
     public static void main(String[] args) {
+        // Pass startup arguments to Spring Boot to create the application context.
         SpringApplication.run(
                 QuantityMeasurementApplication.class,
                 args);

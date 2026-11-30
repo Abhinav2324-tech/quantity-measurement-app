@@ -16,6 +16,7 @@ public class QuantityMeasurementController {
     public QuantityMeasurementController(
             IQuantityMeasurementService service) {
 
+        // Store the values needed by the quantity measurement controller.
         if (service == null) {
             throw new IllegalArgumentException(
                     "Measurement service cannot be null");

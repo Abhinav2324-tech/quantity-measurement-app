@@ -18,6 +18,7 @@ class LengthUnitTest {
             "CENTIMETERS, 0.03280839895013123"
     })
     void testConversionFactorIsRelativeToFeet(LengthUnit unit, double expected) {
+        // Exercise conversion factor is relative to feet and check the expected outcome.
         assertEquals(expected, unit.getConversionFactor(), 1e-9);
     }
 
@@ -29,6 +30,7 @@ class LengthUnitTest {
             "CENTIMETERS, 30.48, 1.0"
     })
     void testConvertToBaseUnit(LengthUnit unit, double value, double expectedFeet) {
+        // Exercise convert to base unit and check the expected outcome.
         assertEquals(expectedFeet, unit.convertToBaseUnit(value), 1e-9);
     }
 
@@ -40,6 +42,7 @@ class LengthUnitTest {
             "CENTIMETERS, 1.0, 30.48"
     })
     void testConvertFromBaseUnit(LengthUnit unit, double feet, double expected) {
+        // Exercise convert from base unit and check the expected outcome.
         assertEquals(expected, unit.convertFromBaseUnit(feet), 1e-9);
     }
 }

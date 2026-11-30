@@ -18,6 +18,7 @@ public interface IQuantityMeasurementRepository
     default List<QuantityMeasurementEntity>
     getMeasurementsByOperation(String operation) {
 
+        // Collect the processed values into the list returned by this operation.
         return getAllMeasurements().stream()
                 .filter(entity -> entity.getOperation()
                         .equalsIgnoreCase(operation))
@@ -27,6 +28,7 @@ public interface IQuantityMeasurementRepository
     default List<QuantityMeasurementEntity>
     getMeasurementsByType(String type) {
 
+        // Collect the processed values into the list returned by this operation.
         return getAllMeasurements().stream()
                 .filter(entity ->
                         entity.getFirstOperand() != null
@@ -55,6 +57,7 @@ public interface IQuantityMeasurementRepository
 
     @Override
     default void close() {
+        // Release the resources owned by this object.
         releaseResources();
     }
 }

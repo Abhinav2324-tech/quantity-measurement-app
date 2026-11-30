@@ -1,3 +1,6 @@
+/*
+ * Defines the input fields used to identify a measured value and its unit.
+ */
 
 package com.bridgelabz.quantitymeasurement.dto;
 
@@ -24,6 +27,7 @@ public record QuantityInputDTO(
 
         public QuantityDTO toDTO() {
 
+            // Convert the HTTP input fields into the DTO used by the measurement service.
             String category = measurementType.trim().toUpperCase();
 
             // Accept names from the UC17 reference:

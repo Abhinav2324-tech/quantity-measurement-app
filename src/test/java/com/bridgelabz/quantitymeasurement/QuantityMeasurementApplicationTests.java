@@ -1,3 +1,7 @@
+/*
+ * Checks that the quantity measurement application starts with its expected
+ * configuration.
+ */
 
 package com.bridgelabz.quantitymeasurement;
 
@@ -41,12 +45,14 @@ class QuantityMeasurementApplicationTests {
 
     @Test
     void testSpringBootContextLoads() {
+        // Exercise spring boot context loads and check the expected outcome.
         assertNotNull(repository);
     }
 
     @Test
     void testEndToEndAdditionAndPersistence() throws Exception {
 
+        // Exercise end to end addition and persistence and check the expected outcome.
         long before = repository.count();
 
         mockMvc.perform(post("/api/v1/quantities/add")
@@ -62,6 +68,7 @@ class QuantityMeasurementApplicationTests {
     @Test
     void testInvalidRequest() throws Exception {
 
+        // Exercise invalid request and check the expected outcome.
         mockMvc.perform(post("/api/v1/quantities/add")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
@@ -71,6 +78,7 @@ class QuantityMeasurementApplicationTests {
     @Test
     void testHistoryEndpoint() throws Exception {
 
+        // Exercise history endpoint and check the expected outcome.
         mockMvc.perform(get(
                         "/api/v1/quantities/history/operation/ADD"))
                 .andExpect(status().isOk());

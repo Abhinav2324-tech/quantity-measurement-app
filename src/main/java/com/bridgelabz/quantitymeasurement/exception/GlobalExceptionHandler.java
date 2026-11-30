@@ -1,3 +1,7 @@
+/*
+ * Maps quantity request and service exceptions to application HTTP
+ * responses.
+ */
 
 package com.bridgelabz.quantitymeasurement.exception;
 
@@ -21,6 +25,7 @@ public class GlobalExceptionHandler {
             String message,
             String path) {
 
+        // Build the HTTP response from the result of this operation.
         Map<String, Object> response = new LinkedHashMap<>();
 
         response.put("timestamp", LocalDateTime.now().toString());
@@ -29,6 +34,7 @@ public class GlobalExceptionHandler {
         response.put("message", message);
         response.put("path", path);
 
+        // Build the HTTP response from the operation's result.
         return ResponseEntity.status(status).body(response);
     }
 
@@ -37,6 +43,7 @@ public class GlobalExceptionHandler {
             MethodArgumentNotValidException exception,
             HttpServletRequest request) {
 
+        // Handle the validation action and pass its result to the caller.
         String message = exception.getBindingResult()
                 .getFieldErrors()
                 .stream()
@@ -59,6 +66,7 @@ public class GlobalExceptionHandler {
             RuntimeException exception,
             HttpServletRequest request) {
 
+        // Handle the quantity error action and pass its result to the caller.
         return errorResponse(
                 HttpStatus.BAD_REQUEST,
                 exception.getMessage(),
@@ -70,6 +78,7 @@ public class GlobalExceptionHandler {
             Exception exception,
             HttpServletRequest request) {
 
+        // Handle the unexpected error action and pass its result to the caller.
         return errorResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "An unexpected server error occurred",

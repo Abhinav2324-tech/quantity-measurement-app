@@ -24,6 +24,7 @@ public class QuantityMeasurementServiceImpl
     public QuantityMeasurementServiceImpl(
             IQuantityMeasurementRepository repository) {
 
+        // Store the values needed by the quantity measurement service impl.
         if (repository == null) {
             throw new IllegalArgumentException(
                     "Repository cannot be null");
@@ -39,6 +40,7 @@ public class QuantityMeasurementServiceImpl
             String type,
             String unitName) {
 
+        // Interpret the requested unit so the service can perform the operation with a unit instance.
         if (type == null || unitName == null) {
             throw new QuantityMeasurementException(
                     "Measurement type and unit are required");
@@ -76,6 +78,7 @@ public class QuantityMeasurementServiceImpl
     private QuantityModel<IMeasurable> toModel(
             QuantityDTO dto) {
 
+        // Reject the operation when the DTO is missing.
         if (dto == null) {
             throw new QuantityMeasurementException(
                     "QuantityDTO cannot be null");
@@ -93,6 +96,7 @@ public class QuantityMeasurementServiceImpl
     private QuantityDTO toDTO(
             Quantity<IMeasurable> quantity) {
 
+        // Look up the unit used by this operation.
         IMeasurable unit = quantity.getUnit();
 
         String measurementType = unit.getMeasurementType();
@@ -109,6 +113,7 @@ public class QuantityMeasurementServiceImpl
             QuantityModel<IMeasurable> first,
             QuantityModel<IMeasurable> second) {
 
+        // Check that both inputs belong to compatible categories.
         if (first.getUnit().getClass()
                 != second.getUnit().getClass()) {
 
@@ -127,6 +132,7 @@ public class QuantityMeasurementServiceImpl
             QuantityDTO second,
             Supplier<QuantityMeasurementEntity> action) {
 
+        // Run the measurement operation and retain the result for history tracking.
         QuantityMeasurementEntity result;
 
         try {
@@ -142,6 +148,7 @@ public class QuantityMeasurementServiceImpl
                             : message);
         }
 
+        // Persist the record so later requests can read the change.
         repository.save(result);
         return result;
     }
@@ -151,6 +158,7 @@ public class QuantityMeasurementServiceImpl
             QuantityDTO first,
             QuantityDTO second) {
 
+        // Check the compatible before continuing with the operation.
         return execute("COMPARE", first, second, () -> {
 
             QuantityModel<IMeasurable> firstModel =
@@ -174,6 +182,7 @@ public class QuantityMeasurementServiceImpl
             QuantityDTO source,
             String targetUnit) {
 
+        // Look up the measurement type used by this operation.
         return execute("CONVERT", source, null, () -> {
 
             QuantityModel<IMeasurable> model =
@@ -198,6 +207,7 @@ public class QuantityMeasurementServiceImpl
             QuantityDTO second,
             String targetUnit) {
 
+        // Check the compatible before continuing with the operation.
         return execute("ADD", first, second, () -> {
 
             QuantityModel<IMeasurable> a = toModel(first);
@@ -225,6 +235,7 @@ public class QuantityMeasurementServiceImpl
             QuantityDTO second,
             String targetUnit) {
 
+        // Check the compatible before continuing with the operation.
         return execute("SUBTRACT", first, second, () -> {
 
             QuantityModel<IMeasurable> a = toModel(first);
@@ -250,6 +261,7 @@ public class QuantityMeasurementServiceImpl
             QuantityDTO first,
             QuantityDTO second) {
 
+        // Check the compatible before continuing with the operation.
         return execute("DIVIDE", first, second, () -> {
 
             QuantityModel<IMeasurable> a = toModel(first);

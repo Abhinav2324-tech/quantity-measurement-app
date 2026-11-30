@@ -1,3 +1,7 @@
+/*
+ * Maps HTTP requests to quantity comparison, conversion, arithmetic, and
+ * history operations.
+ */
 
 package com.bridgelabz.quantitymeasurement.controller;
 
@@ -28,6 +32,7 @@ public class QuantityRestController {
 
     public QuantityRestController(
             SpringQuantityMeasurementService service) {
+        // Store the values needed by the quantity REST controller.
         this.service = service;
     }
 

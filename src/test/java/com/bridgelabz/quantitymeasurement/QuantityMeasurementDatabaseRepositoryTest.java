@@ -1,3 +1,7 @@
+/*
+ * Tests quantity measurement database behavior by checking that the
+ * repository saves and reads records using the configured persistence layer.
+ */
 
 package com.bridgelabz.quantitymeasurement.repository;
 
@@ -23,6 +27,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @BeforeEach
     void setUp() {
+        // Prepare an independent fixture for the checks in this class.
         String databaseName =
                 "uc16_" + UUID.randomUUID().toString()
                         .replace("-", "");
@@ -39,14 +44,17 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @AfterEach
     void tearDown() {
+        // Exercise tear down and check the expected outcome.
         repository.releaseResources();
     }
 
     private QuantityDTO length(double value, String unit) {
+        // Exercise length and check the expected outcome.
         return new QuantityDTO(value, "LENGTH", unit);
     }
 
     private QuantityMeasurementEntity addition() {
+        // Exercise addition and check the expected outcome.
         return QuantityMeasurementEntity.quantityResult(
                 "ADD",
                 length(1.0, "FEET"),
@@ -55,6 +63,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
     }
 
     private QuantityMeasurementEntity comparison() {
+        // Exercise comparison and check the expected outcome.
         return QuantityMeasurementEntity.comparisonResult(
                 length(1.0, "FEET"),
                 length(12.0, "INCHES"),
@@ -63,6 +72,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testSaveMeasurement() {
+        // Exercise save measurement and check the expected outcome.
         repository.save(addition());
 
         assertEquals(1, repository.getTotalCount());
@@ -70,7 +80,9 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testRetrieveAllMeasurements() {
+        // Exercise retrieve all measurements and check the expected outcome.
         repository.save(addition());
+        // Persist the record so later requests can read the change.
         repository.save(comparison());
 
         assertEquals(2,
@@ -79,6 +91,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testRetrieveAdditionResult() {
+        // Exercise retrieve addition result and check the expected outcome.
         repository.save(addition());
 
         QuantityMeasurementEntity stored =
@@ -93,6 +106,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testRetrieveComparisonResult() {
+        // Exercise retrieve comparison result and check the expected outcome.
         repository.save(comparison());
 
         QuantityMeasurementEntity stored =
@@ -104,7 +118,9 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testFilterByOperation() {
+        // Exercise filter by operation and check the expected outcome.
         repository.save(addition());
+        // Persist the record so later requests can read the change.
         repository.save(comparison());
 
         assertEquals(1,
@@ -116,6 +132,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testFilterByMeasurementType() {
+        // Exercise filter by measurement type and check the expected outcome.
         repository.save(addition());
 
         assertEquals(1,
@@ -127,7 +144,9 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testDeleteAllMeasurements() {
+        // Exercise delete all measurements and check the expected outcome.
         repository.save(addition());
+        // Persist the record so later requests can read the change.
         repository.save(comparison());
 
         repository.deleteAll();
@@ -138,6 +157,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testSaveErrorEntity() {
+        // Exercise save error entity and check the expected outcome.
         QuantityMeasurementEntity error =
                 QuantityMeasurementEntity.error(
                         "DIVIDE",
@@ -145,6 +165,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
                         length(0.0, "FEET"),
                         "Cannot divide by zero");
 
+        // Persist the record so later requests can read the change.
         repository.save(error);
 
         QuantityMeasurementEntity stored =
@@ -157,6 +178,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testSQLInjectionPrevention() {
+        // Exercise SQL injection prevention and check the expected outcome.
         repository.save(addition());
 
         assertTrue(repository.getMeasurementsByOperation(
@@ -167,12 +189,14 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testNullEntityRejected() {
+        // Exercise null entity rejected and check the expected outcome.
         assertThrows(IllegalArgumentException.class,
                 () -> repository.save(null));
     }
 
     @Test
     void testPoolStatisticsAvailable() {
+        // Exercise pool statistics available and check the expected outcome.
         String statistics = repository.getPoolStatistics();
 
         assertNotNull(statistics);
@@ -181,6 +205,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testDatabaseTablesCreated() throws Exception {
+        // Exercise database tables created and check the expected outcome.
         try (Connection connection = pool.getConnection();
              Statement statement = connection.createStatement();
              ResultSet result = statement.executeQuery(
@@ -193,8 +218,10 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     @Test
     void testHistoryEntryCreated() throws Exception {
+        // Exercise history entry created and check the expected outcome.
         repository.save(addition());
 
+        // Keep the database resources scoped to this operation so they close when it finishes.
         try (Connection connection = pool.getConnection();
              Statement statement = connection.createStatement();
              ResultSet result = statement.executeQuery(

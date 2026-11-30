@@ -1,3 +1,7 @@
+/*
+ * Maps stored measurement-operation results to the database schema used by
+ * JPA.
+ */
 
 package com.bridgelabz.quantitymeasurement.entity;
 
@@ -48,6 +52,7 @@ public class QuantityJpaEntity {
     public static QuantityJpaEntity from(
             QuantityMeasurementEntity source) {
 
+        // Look up the operation used by this operation.
         QuantityJpaEntity entity = new QuantityJpaEntity();
 
         entity.operation = source.getOperation();
@@ -109,6 +114,7 @@ public class QuantityJpaEntity {
 
     public QuantityMeasurementEntity toDomainEntity() {
 
+        // Reconstruct the measurement history record from its persisted fields.
         com.bridgelabz.quantitymeasurement.dto.QuantityDTO first =
                 firstValue == null ? null
                         : new com.bridgelabz.quantitymeasurement.dto.QuantityDTO(

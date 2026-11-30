@@ -14,6 +14,7 @@ public final class ApplicationConfig {
     private final Properties properties = new Properties();
 
     public ApplicationConfig() {
+        // Store the values needed by the application config.
         try (InputStream input = getClass()
                 .getClassLoader()
                 .getResourceAsStream("application.properties")) {
@@ -30,6 +31,7 @@ public final class ApplicationConfig {
     }
 
     public String get(String key, String defaultValue) {
+        // Look up the property used by this operation.
         String override = System.getProperty(key);
 
         if (override != null) {
@@ -40,6 +42,7 @@ public final class ApplicationConfig {
     }
 
     public int getInt(String key, int defaultValue) {
+        // Parse int using the supplied values.
         return Integer.parseInt(
                 get(key, String.valueOf(defaultValue)));
     }

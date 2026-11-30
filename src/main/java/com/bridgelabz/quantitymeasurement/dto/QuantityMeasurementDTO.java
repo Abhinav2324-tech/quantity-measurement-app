@@ -1,3 +1,7 @@
+/*
+ * Carries measurement details or results between the service and its
+ * callers.
+ */
 
 package com.bridgelabz.quantitymeasurement.dto;
 
@@ -20,6 +24,7 @@ public record QuantityMeasurementDTO(
     public static QuantityMeasurementDTO fromEntity(
             QuantityMeasurementEntity entity) {
 
+        // Look up the operation used by this operation.
         return new QuantityMeasurementDTO(
                 entity.getOperation(),
                 entity.getFirstOperand(),

@@ -1,3 +1,7 @@
+/*
+ * Exercises quantity REST controller behavior and checks the expected
+ * results for the cases in this use case.
+ */
 
 package com.bridgelabz.quantitymeasurement.controller;
 
@@ -48,6 +52,7 @@ class QuantityRestControllerTest {
     @Test
     void testCompareEndpoint() throws Exception {
 
+        // Exercise compare endpoint and check the expected outcome.
         when(service.compare(any(), any()))
                 .thenReturn(new QuantityMeasurementDTO(
                         "COMPARE",
@@ -68,6 +73,7 @@ class QuantityRestControllerTest {
     @Test
     void testAddEndpoint() throws Exception {
 
+        // Exercise add endpoint and check the expected outcome.
         when(service.add(any(), any(), nullable(String.class)))
                 .thenReturn(new QuantityMeasurementDTO(
                         "ADD",
@@ -87,6 +93,7 @@ class QuantityRestControllerTest {
     @Test
     void testInvalidRequestReturns400() throws Exception {
 
+        // Exercise invalid request returns400 and check the expected outcome.
         mockMvc.perform(post("/api/v1/quantities/compare")
                         .contentType("application/json")
                         .content("{}"))
@@ -96,6 +103,7 @@ class QuantityRestControllerTest {
     @Test
     void testHistoryEndpoint() throws Exception {
 
+        // Exercise history endpoint and check the expected outcome.
         when(service.historyByOperation("ADD"))
                 .thenReturn(List.of());
 
@@ -108,6 +116,7 @@ class QuantityRestControllerTest {
     @Test
     void testOperationCount() throws Exception {
 
+        // Exercise operation count and check the expected outcome.
         when(service.countByOperation("ADD"))
                 .thenReturn(3L);
 

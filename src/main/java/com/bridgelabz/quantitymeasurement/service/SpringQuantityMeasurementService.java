@@ -1,3 +1,7 @@
+/*
+ * Adapts the quantity measurement service to Spring and connects it to the
+ * configured repository.
+ */
 
 package com.bridgelabz.quantitymeasurement.service;
 
@@ -20,6 +24,7 @@ public class SpringQuantityMeasurementService {
     public SpringQuantityMeasurementService(
             JpaMeasurementHistoryAdapter repository) {
 
+        // Store the values needed by the spring quantity measurement service.
         this.repository = repository;
         this.delegate =
                 new QuantityMeasurementServiceImpl(repository);
@@ -28,6 +33,7 @@ public class SpringQuantityMeasurementService {
     private QuantityMeasurementDTO response(
             QuantityMeasurementEntity entity) {
 
+        // Look up the error message used by this operation.
         if (entity.hasError()) {
             throw new QuantityMeasurementException(
                     entity.getErrorMessage());
@@ -75,6 +81,7 @@ public class SpringQuantityMeasurementService {
     public List<QuantityMeasurementDTO> historyByOperation(
             String operation) {
 
+        // Collect the processed values into the list returned by this operation.
         return repository.getMeasurementsByOperation(operation)
                 .stream()
                 .map(QuantityMeasurementDTO::fromEntity)
@@ -84,6 +91,7 @@ public class SpringQuantityMeasurementService {
     public List<QuantityMeasurementDTO> historyByType(
             String type) {
 
+        // Look up the measurements by type used by this operation.
         String normalized = type.trim().toUpperCase();
 
         if (normalized.endsWith("UNIT")) {
@@ -91,6 +99,7 @@ public class SpringQuantityMeasurementService {
                     0, normalized.length() - 4);
         }
 
+        // Collect the processed values into the list returned by this operation.
         return repository.getMeasurementsByType(normalized)
                 .stream()
                 .map(QuantityMeasurementDTO::fromEntity)
@@ -99,6 +108,7 @@ public class SpringQuantityMeasurementService {
 
     public List<QuantityMeasurementDTO> errorHistory() {
 
+        // Collect the processed values into the list returned by this operation.
         return repository.getAllMeasurements()
                 .stream()
                 .filter(QuantityMeasurementEntity::hasError)

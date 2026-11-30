@@ -20,6 +20,7 @@ public final class QuantityDTO implements Serializable {
             String measurementType,
             String unitName) {
 
+        // Store the values needed by the quantity DTO.
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException(
                     "Quantity value must be finite");
@@ -56,6 +57,7 @@ public final class QuantityDTO implements Serializable {
 
     @Override
     public boolean equals(Object obj) {
+        // Compare this object with the supplied value using the class's equality rules.
         if (this == obj) {
             return true;
         }
@@ -71,12 +73,14 @@ public final class QuantityDTO implements Serializable {
 
     @Override
     public int hashCode() {
+        // Derive the hash using the fields that represent this value.
         return Objects.hash(
                 value, measurementType, unitName);
     }
 
     @Override
     public String toString() {
+        // Format the values for display.
         return value + " " + unitName;
     }
 }

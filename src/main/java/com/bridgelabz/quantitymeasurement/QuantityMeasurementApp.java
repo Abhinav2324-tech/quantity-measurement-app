@@ -171,6 +171,7 @@ public class QuantityMeasurementApp {
      */
     private static void demonstrateNTierArchitecture() {
 
+        // Create repository using the supplied values.
         try (IQuantityMeasurementRepository repository =
                      createRepository()) {
 
@@ -242,8 +243,10 @@ public class QuantityMeasurementApp {
      */
     private static IQuantityMeasurementRepository createRepository() {
 
+        // Choose the history repository used by this run of the example.
         ApplicationConfig config = new ApplicationConfig();
 
+        // Use the comparison result to select the matching case.
         if ("cache".equalsIgnoreCase(config.getRepositoryType())) {
             LOGGER.info("Using cache repository");
 
@@ -268,6 +271,7 @@ public class QuantityMeasurementApp {
     }
 
     public static void main(String[] args) {
+        // Run the sample and display the result at the command line.
         demonstrateFeetEquality();
         demonstrateInchesEquality();
         demonstrateFeetInchesComparison();

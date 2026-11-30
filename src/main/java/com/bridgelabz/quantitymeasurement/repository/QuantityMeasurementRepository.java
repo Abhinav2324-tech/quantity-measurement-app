@@ -1,3 +1,6 @@
+/*
+ * Provides repository operations for records in the measurement history.
+ */
 
 package com.bridgelabz.quantitymeasurement.repository;
 
@@ -13,6 +16,7 @@ import java.util.List;
 public interface QuantityMeasurementRepository
         extends JpaRepository<QuantityJpaEntity, Long> {
 
+    // This signature is part of the contract implemented by the application layer.
     List<QuantityJpaEntity> findByOperation(String operation);
 
     List<QuantityJpaEntity> findByFirstMeasurementType(

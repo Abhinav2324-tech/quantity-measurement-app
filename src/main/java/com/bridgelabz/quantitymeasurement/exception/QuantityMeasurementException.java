@@ -7,6 +7,7 @@ package com.bridgelabz.quantitymeasurement.exception;
 public class QuantityMeasurementException extends RuntimeException {
 
     public QuantityMeasurementException(String message) {
+        // Store the values needed by the quantity measurement exception.
         super(message);
     }
 
@@ -14,6 +15,7 @@ public class QuantityMeasurementException extends RuntimeException {
             String message,
             Throwable cause) {
 
+        // Store the values needed by the quantity measurement exception.
         super(message, cause);
     }
 }

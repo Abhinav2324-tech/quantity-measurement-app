@@ -1,3 +1,7 @@
+/*
+ * Tests quantity measurement behavior by checking that application layers
+ * work together for the supported operations.
+ */
 
 package com.bridgelabz.quantitymeasurement.integration;
 
@@ -24,6 +28,7 @@ class QuantityMeasurementIntegrationTest {
     @BeforeEach
     void setUp() {
 
+        // Prepare an independent fixture for the checks in this class.
         String url = "jdbc:h2:mem:integration_"
                 + UUID.randomUUID().toString().replace("-", "")
                 + ";DB_CLOSE_DELAY=-1";
@@ -42,16 +47,19 @@ class QuantityMeasurementIntegrationTest {
 
     @AfterEach
     void tearDown() {
+        // Exercise tear down and check the expected outcome.
         repository.releaseResources();
     }
 
     private QuantityDTO length(double value, String unit) {
+        // Exercise length and check the expected outcome.
         return new QuantityDTO(value, "LENGTH", unit);
     }
 
     @Test
     void testEndToEndAdditionPersistence() {
 
+        // Exercise end to end addition persistence and check the expected outcome.
         QuantityMeasurementEntity result =
                 controller.performAddition(
                         length(10.0, "FEET"),
@@ -73,6 +81,7 @@ class QuantityMeasurementIntegrationTest {
     @Test
     void testEndToEndConversionPersistence() {
 
+        // Exercise end to end conversion persistence and check the expected outcome.
         QuantityMeasurementEntity result =
                 controller.performConversion(
                         length(2.0, "FEET"),
@@ -89,6 +98,7 @@ class QuantityMeasurementIntegrationTest {
     @Test
     void testDivisionByZeroPersistedAsError() {
 
+        // Exercise division by zero persisted as error and check the expected outcome.
         QuantityMeasurementEntity result =
                 controller.performDivision(
                         length(10.0, "FEET"),
@@ -106,6 +116,7 @@ class QuantityMeasurementIntegrationTest {
     @Test
     void testMultipleOperationsPersisted() {
 
+        // Exercise multiple operations persisted and check the expected outcome.
         controller.performComparison(
                 length(1.0, "FEET"),
                 length(12.0, "INCHES"));

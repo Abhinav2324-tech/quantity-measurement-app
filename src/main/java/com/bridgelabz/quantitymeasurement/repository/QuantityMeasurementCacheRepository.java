@@ -25,6 +25,7 @@ public final class QuantityMeasurementCacheRepository
             new ArrayList<>();
 
     private QuantityMeasurementCacheRepository() {
+        // Store the values needed by the quantity measurement cache repository.
         loadFromDisk();
     }
 
@@ -35,6 +36,7 @@ public final class QuantityMeasurementCacheRepository
     @Override
     public synchronized void save(QuantityMeasurementEntity entity) {
 
+        // Reject the operation when the entity is missing.
         if (entity == null) {
             throw new IllegalArgumentException(
                     "Measurement entity cannot be null");
@@ -56,6 +58,7 @@ public final class QuantityMeasurementCacheRepository
      */
     private void saveToDisk() {
 
+        // Persist the cached measurement history to the configured file.
         try (ObjectOutputStream output =
                      new ObjectOutputStream(
                              new FileOutputStream(FILE_NAME))) {
@@ -74,12 +77,14 @@ public final class QuantityMeasurementCacheRepository
      */
     private void loadFromDisk() {
 
+        // Restore previously saved measurements when the history file is available.
         Path path = Paths.get(FILE_NAME);
 
         if (!Files.exists(path)) {
             return;
         }
 
+        // Scope the input resources to this operation so they are closed afterward.
         try (ObjectInputStream input =
                      new ObjectInputStream(
                              new FileInputStream(FILE_NAME))) {
@@ -91,6 +96,7 @@ public final class QuantityMeasurementCacheRepository
                         "Invalid measurement history format");
             }
 
+            // Visit each item in the list.
             for (Object item : list) {
 
                 if (!(item instanceof QuantityMeasurementEntity)) {

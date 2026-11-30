@@ -20,6 +20,7 @@ public final class ConnectionPool implements AutoCloseable {
 
     public ConnectionPool(ApplicationConfig config) {
 
+        // Store the values needed by the connection pool.
         this(
                 config.getDatabaseUrl(),
                 config.getDatabaseUsername(),
@@ -41,6 +42,7 @@ public final class ConnectionPool implements AutoCloseable {
             int minimumIdle,
             long timeoutMs) {
 
+        // Store the values needed by the connection pool.
         if (url.startsWith("jdbc:h2:file:./data/")) {
             try {
                 Files.createDirectories(Paths.get("data"));
@@ -76,8 +78,10 @@ public final class ConnectionPool implements AutoCloseable {
 
     public String getStatistics() {
 
+        // Look up the hikari pool mx bean used by this operation.
         var pool = dataSource.getHikariPoolMXBean();
 
+        // Handle the missing pool before the normal processing path.
         if (pool == null) {
             return "Connection pool not initialized";
         }
@@ -89,6 +93,7 @@ public final class ConnectionPool implements AutoCloseable {
 
     @Override
     public void close() {
+        // Release the resources owned by this object.
         dataSource.close();
     }
 }
