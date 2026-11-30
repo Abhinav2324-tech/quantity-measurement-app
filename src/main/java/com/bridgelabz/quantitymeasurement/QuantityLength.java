@@ -12,10 +12,12 @@ public final class QuantityLength {
     private final LengthUnit unit;
 
     public QuantityLength(double value, LengthUnit unit) {
+        // Store the values needed by the quantity length.
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException("Length must be a finite number");
         }
 
+        // Reject the operation when the unit is missing.
         if (unit == null) {
             throw new IllegalArgumentException("Length unit is required");
         }
@@ -39,6 +41,7 @@ public final class QuantityLength {
      *         null, or the result overflows or underflows the double range
      */
     public static double convert(double value, LengthUnit source, LengthUnit target) {
+        // Reject non-finite input before applying the calculation.
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException("Length must be a finite number");
         }
@@ -56,6 +59,7 @@ public final class QuantityLength {
                         MathContext.DECIMAL128)
                 .doubleValue();
 
+        // Reject non-finite results before returning the value.
         if (!Double.isFinite(result) || result == 0.0) {
             throw new IllegalArgumentException("Converted length is outside the double range");
         }
@@ -67,10 +71,12 @@ public final class QuantityLength {
      * Returns a new length in the target unit without changing this object.
      */
     public QuantityLength convertTo(LengthUnit target) {
+        // Convert through the common unit before expressing the value in the requested unit.
         return new QuantityLength(convert(value, unit, target), target);
     }
 
     private static BigDecimal toBaseValue(double value, LengthUnit unit) {
+        // Look up the conversion factor used by this operation.
         return BigDecimal.valueOf(value)
                 .multiply(BigDecimal.valueOf(unit.getConversionFactor()));
     }
@@ -87,6 +93,7 @@ public final class QuantityLength {
 
     @Override
     public boolean equals(Object obj) {
+        // Compare this object with the supplied value using the class's equality rules.
         if (this == obj) {
             return true;
         }
@@ -100,11 +107,13 @@ public final class QuantityLength {
 
     @Override
     public int hashCode() {
+        // Derive the hash using the fields that represent this value.
         return comparisonKey().hashCode();
     }
 
     @Override
     public String toString() {
+        // Format the values for display.
         return value + " " + unit;
     }
 }
