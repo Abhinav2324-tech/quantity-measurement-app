@@ -36,6 +36,10 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.5.2</version>
+				<configuration>
+					<!-- Keep the serialized cache fixture under target. -->
+					<workingDirectory>${project.build.directory}</workingDirectory>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
