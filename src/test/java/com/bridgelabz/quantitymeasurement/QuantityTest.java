@@ -1,173 +1,176 @@
 /*
- * Exercises quantity behavior and checks the expected results for the cases
- * in this use case.
+ * Checks generic quantity equality, conversion, validation, and arithmetic.
  */
-
 package com.bridgelabz.quantitymeasurement;
 
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class QuantityTest {
 
-    @Test
-    void testLengthEquality() {
-        // Exercise length equality and check the expected outcome.
-        Quantity<LengthUnit> first =
-                new Quantity<>(1.0, LengthUnit.FEET);
+    @Nested
 
-        Quantity<LengthUnit> second =
-                new Quantity<>(12.0, LengthUnit.INCHES);
+    class ExistingQuantityTest {
 
-        assertEquals(first, second);
-    }
+        @Test
+        void testLengthEquality() {
+            // Exercise length equality and check the expected outcome.
+            Quantity<LengthUnit> first =
+                    new Quantity<>(1.0, LengthUnit.FEET);
 
-    @Test
-    void testWeightEquality() {
-        // Exercise weight equality and check the expected outcome.
-        Quantity<WeightUnit> first =
-                new Quantity<>(1.0, WeightUnit.KILOGRAM);
+            Quantity<LengthUnit> second =
+                    new Quantity<>(12.0, LengthUnit.INCHES);
 
-        Quantity<WeightUnit> second =
-                new Quantity<>(1000.0, WeightUnit.GRAM);
+            assertEquals(first, second);
+        }
 
-        assertEquals(first, second);
-    }
+        @Test
+        void testWeightEquality() {
+            // Exercise weight equality and check the expected outcome.
+            Quantity<WeightUnit> first =
+                    new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
-    @Test
-    void testPoundKilogramEquality() {
-        // Exercise pound kilogram equality and check the expected outcome.
-        assertEquals(
-                new Quantity<>(1.0, WeightUnit.KILOGRAM),
-                new Quantity<>(2.20462, WeightUnit.POUND));
-    }
+            Quantity<WeightUnit> second =
+                    new Quantity<>(1000.0, WeightUnit.GRAM);
 
-    @Test
-    void testDifferentCategoriesNotEqual() {
-        // Exercise different categories not equal and check the expected outcome.
-        Quantity<LengthUnit> length =
-                new Quantity<>(1.0, LengthUnit.FEET);
+            assertEquals(first, second);
+        }
 
-        Quantity<WeightUnit> weight =
-                new Quantity<>(1.0, WeightUnit.KILOGRAM);
+        @Test
+        void testPoundKilogramEquality() {
+            // Exercise pound kilogram equality and check the expected outcome.
+            assertEquals(
+                    new Quantity<>(1.0, WeightUnit.KILOGRAM),
+                    new Quantity<>(2.20462, WeightUnit.POUND));
+        }
 
-        assertNotEquals(length, weight);
-    }
+        @Test
+        void testDifferentCategoriesNotEqual() {
+            // Exercise different categories not equal and check the expected outcome.
+            Quantity<LengthUnit> length =
+                    new Quantity<>(1.0, LengthUnit.FEET);
 
-    @Test
-    void testLengthConversion() {
-        // Exercise length conversion and check the expected outcome.
-        Quantity<LengthUnit> length =
-                new Quantity<>(1.0, LengthUnit.FEET);
+            Quantity<WeightUnit> weight =
+                    new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
-        Quantity<LengthUnit> result =
-                length.convertTo(LengthUnit.INCHES);
+            assertNotEquals(length, weight);
+        }
 
-        assertEquals(12.0, result.getValue());
-        assertEquals(LengthUnit.INCHES, result.getUnit());
-    }
+        @Test
+        void testLengthConversion() {
+            // Exercise length conversion and check the expected outcome.
+            Quantity<LengthUnit> length =
+                    new Quantity<>(1.0, LengthUnit.FEET);
 
-    @Test
-    void testWeightConversion() {
-        // Exercise weight conversion and check the expected outcome.
-        Quantity<WeightUnit> weight =
-                new Quantity<>(1.0, WeightUnit.KILOGRAM);
+            Quantity<LengthUnit> result =
+                    length.convertTo(LengthUnit.INCHES);
 
-        Quantity<WeightUnit> result =
-                weight.convertTo(WeightUnit.GRAM);
+            assertEquals(12.0, result.getValue());
+            assertEquals(LengthUnit.INCHES, result.getUnit());
+        }
 
-        assertEquals(1000.0, result.getValue());
-        assertEquals(WeightUnit.GRAM, result.getUnit());
-    }
+        @Test
+        void testWeightConversion() {
+            // Exercise weight conversion and check the expected outcome.
+            Quantity<WeightUnit> weight =
+                    new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
-    @Test
-    void testConversionRounding() {
-        // Exercise conversion rounding and check the expected outcome.
-        Quantity<LengthUnit> length =
-                new Quantity<>(1.0, LengthUnit.FEET);
+            Quantity<WeightUnit> result =
+                    weight.convertTo(WeightUnit.GRAM);
 
-        Quantity<LengthUnit> result =
-                length.convertTo(LengthUnit.YARDS);
+            assertEquals(1000.0, result.getValue());
+            assertEquals(WeightUnit.GRAM, result.getUnit());
+        }
 
-        assertEquals(0.33, result.getValue());
-    }
+        @Test
+        void testConversionRounding() {
+            // Exercise conversion rounding and check the expected outcome.
+            Quantity<LengthUnit> length =
+                    new Quantity<>(1.0, LengthUnit.FEET);
 
-    @Test
-    void testLengthAddition() {
-        // Exercise length addition and check the expected outcome.
-        Quantity<LengthUnit> first =
-                new Quantity<>(1.0, LengthUnit.FEET);
+            Quantity<LengthUnit> result =
+                    length.convertTo(LengthUnit.YARDS);
 
-        Quantity<LengthUnit> second =
-                new Quantity<>(12.0, LengthUnit.INCHES);
+            assertEquals(0.33, result.getValue());
+        }
 
-        Quantity<LengthUnit> result = first.add(second);
+        @Test
+        void testLengthAddition() {
+            // Exercise length addition and check the expected outcome.
+            Quantity<LengthUnit> first =
+                    new Quantity<>(1.0, LengthUnit.FEET);
 
-        assertEquals(2.0, result.getValue());
-        assertEquals(LengthUnit.FEET, result.getUnit());
-    }
+            Quantity<LengthUnit> second =
+                    new Quantity<>(12.0, LengthUnit.INCHES);
 
-    @Test
-    void testWeightAddition() {
-        // Exercise weight addition and check the expected outcome.
-        Quantity<WeightUnit> first =
-                new Quantity<>(1.0, WeightUnit.KILOGRAM);
+            Quantity<LengthUnit> result = first.add(second);
 
-        Quantity<WeightUnit> second =
-                new Quantity<>(500.0, WeightUnit.GRAM);
+            assertEquals(2.0, result.getValue());
+            assertEquals(LengthUnit.FEET, result.getUnit());
+        }
 
-        Quantity<WeightUnit> result =
-                first.add(second, WeightUnit.GRAM);
+        @Test
+        void testWeightAddition() {
+            // Exercise weight addition and check the expected outcome.
+            Quantity<WeightUnit> first =
+                    new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
-        assertEquals(1500.0, result.getValue());
-        assertEquals(WeightUnit.GRAM, result.getUnit());
-    }
+            Quantity<WeightUnit> second =
+                    new Quantity<>(500.0, WeightUnit.GRAM);
 
-    @Test
-    void testNullUnitRejected() {
-        // Exercise null unit rejected and check the expected outcome.
-        assertThrows(IllegalArgumentException.class,
-                () -> new Quantity<>(1.0, null));
-    }
+            Quantity<WeightUnit> result =
+                    first.add(second, WeightUnit.GRAM);
 
-    @Test
-    void testNaNRejected() {
-        // Exercise na n rejected and check the expected outcome.
-        assertThrows(IllegalArgumentException.class,
-                () -> new Quantity<>(
-                        Double.NaN, LengthUnit.FEET));
-    }
+            assertEquals(1500.0, result.getValue());
+            assertEquals(WeightUnit.GRAM, result.getUnit());
+        }
 
-    @Test
-    void testNullTargetRejected() {
-        // Exercise null target rejected and check the expected outcome.
-        Quantity<LengthUnit> length =
-                new Quantity<>(1.0, LengthUnit.FEET);
+        @Test
+        void testNullUnitRejected() {
+            // Exercise null unit rejected and check the expected outcome.
+            assertThrows(IllegalArgumentException.class,
+                    () -> new Quantity<>(1.0, null));
+        }
 
-        assertThrows(IllegalArgumentException.class,
-                () -> length.convertTo(null));
-    }
+        @Test
+        void testNaNRejected() {
+            // Exercise na n rejected and check the expected outcome.
+            assertThrows(IllegalArgumentException.class,
+                    () -> new Quantity<>(
+                            Double.NaN, LengthUnit.FEET));
+        }
 
-    @Test
-    void testOriginalObjectUnchanged() {
-        // Exercise original object unchanged and check the expected outcome.
-        Quantity<WeightUnit> original =
-                new Quantity<>(1.0, WeightUnit.KILOGRAM);
+        @Test
+        void testNullTargetRejected() {
+            // Exercise null target rejected and check the expected outcome.
+            Quantity<LengthUnit> length =
+                    new Quantity<>(1.0, LengthUnit.FEET);
 
-        Quantity<WeightUnit> converted =
-                original.convertTo(WeightUnit.GRAM);
+            assertThrows(IllegalArgumentException.class,
+                    () -> length.convertTo(null));
+        }
 
-        assertNotSame(original, converted);
-        assertEquals(1.0, original.getValue());
-        assertEquals(WeightUnit.KILOGRAM, original.getUnit());
-    }
+        @Test
+        void testOriginalObjectUnchanged() {
+            // Exercise original object unchanged and check the expected outcome.
+            Quantity<WeightUnit> original =
+                    new Quantity<>(1.0, WeightUnit.KILOGRAM);
 
-    @Test
-    void testEquivalentQuantitiesHaveSameHashCode() {
-        // Exercise equivalent quantities have same hash code and check the expected outcome.
-        assertEquals(
-                new Quantity<>(1.0, LengthUnit.FEET).hashCode(),
-                new Quantity<>(12.0, LengthUnit.INCHES).hashCode());
+            Quantity<WeightUnit> converted =
+                    original.convertTo(WeightUnit.GRAM);
+
+            assertNotSame(original, converted);
+            assertEquals(1.0, original.getValue());
+            assertEquals(WeightUnit.KILOGRAM, original.getUnit());
+        }
+
+        @Test
+        void testEquivalentQuantitiesHaveSameHashCode() {
+            // Exercise equivalent quantities have same hash code and check the expected outcome.
+            assertEquals(
+                    new Quantity<>(1.0, LengthUnit.FEET).hashCode(),
+                    new Quantity<>(12.0, LengthUnit.INCHES).hashCode());
+        }
     }
 }
