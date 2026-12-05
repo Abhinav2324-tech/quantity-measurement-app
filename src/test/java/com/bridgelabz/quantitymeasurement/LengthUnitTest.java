@@ -1,5 +1,5 @@
 /*
- * Checks that develop normalizes length measurements to feet.
+ * Checks how length measurements are normalized to feet.
  */
 package com.bridgelabz.quantitymeasurement;
 
